@@ -1,10 +1,12 @@
 ---
-title: "Binlog"
-description: "Binary Log-ul MySQL înregistrează secvențial fiecare modificare de date pe master: este fundamentul replicării master-slave și al pipeline-urilor CDC."
-translationKey: "glossary_binlog"
-aka: "Binary Log"
+aka: Binary Log
 articles:
-  - "/posts/mysql/mysql-slave-lag-parallel-replication"
+- /posts/mysql/mysql-slave-lag-parallel-replication
+- /posts/mysql/replica-mysql-in-produzione-asincrona-semi-sincrona-o-group-replication
+description: 'Binary Log-ul MySQL înregistrează secvențial fiecare modificare de date
+  pe master: este fundamentul replicării master-slave și al pipeline-urilor CDC.'
+title: Binlog
+translationKey: glossary_binlog
 ---
 
 Binlog-ul (Binary Log) este registrul secvențial pe care MySQL îl menține pe master pentru a urmări fiecare operațiune care modifică date. Slave-ul îl citește pentru a ști exact ce să replice și în ce ordine. Fără Binlog nu există replicare, iar fără replicare nu există înaltă disponibilitate sau disaster recovery pe MySQL.

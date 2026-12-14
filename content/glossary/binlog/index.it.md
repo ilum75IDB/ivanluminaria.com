@@ -1,10 +1,12 @@
 ---
-title: "Binlog"
-description: "Il Binary Log di MySQL registra in sequenza ogni modifica ai dati: è il meccanismo su cui si fonda la replica master-slave e il CDC."
-translationKey: "glossary_binlog"
-aka: "Binary Log"
+aka: Binary Log
 articles:
-  - "/posts/mysql/mysql-slave-lag-parallel-replication"
+- /posts/mysql/mysql-slave-lag-parallel-replication
+- /posts/mysql/replica-mysql-in-produzione-asincrona-semi-sincrona-o-group-replication
+description: 'Il Binary Log di MySQL registra in sequenza ogni modifica ai dati: è
+  il meccanismo su cui si fonda la replica master-slave e il CDC.'
+title: Binlog
+translationKey: glossary_binlog
 ---
 
 Il Binlog (Binary Log) è il registro sequenziale che MySQL mantiene sul master per tracciare ogni operazione che modifica i dati. Lo slave lo legge per sapere esattamente cosa replicare, nell'ordine in cui è avvenuto. Senza Binlog non esiste replica, e senza replica non esiste alta disponibilità né disaster recovery su MySQL.
