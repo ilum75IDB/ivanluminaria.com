@@ -12,6 +12,7 @@ tool `WebFetch`.
 | 101 | https://github.com/ilum75IDB/ivanluminaria.com/issues/101 | Oracle Text: indicizzare e ricercare testo in modo efficiente | aperta |
 | 104 | https://github.com/ilum75IDB/ivanluminaria.com/issues/104 | Oracle Flashback: recuperare dati persi senza ricorrere al backup completo | aperta |
 | 105 | https://github.com/ilum75IDB/ivanluminaria.com/issues/105 | SQL Plan Management in Oracle: stabilizzare i piani di esecuzione per prevenire regressioni | aperta |
+| 108 | https://github.com/ilum75IDB/ivanluminaria.com/issues/108 | Oracle Data Pump (expdp/impdp): esportare e importare dati ad alta velocità | aperta |
 ## Issue Aperte — Sezione Data Warehouse
 
 | #  | Issue | Titolo | Stato |
