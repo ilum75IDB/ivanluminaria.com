@@ -2,6 +2,15 @@
 
 ## Issue create
 
+### Replicazione MySQL: scelta della topologia per alta disponibilità e consistenza dei dati — Issue #107
+- **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/107
+- **Concept**: Questo articolo confronta le diverse topologie di replica MySQL (asincrona, semi-sincrona, Group Replication) sotto il profilo della consistenza dei dati, dell'alta disponibilità e della complessità operativa. Verranno presentati scenari reali per guidare la scelta della soluzione più adatta.
+- **Sezione**: MySQL
+- **Slot proposto**: (da definire)
+- **Data nota**: 2026-12-14
+- **Data issue**: 2026-12-14
+
+
 ### Materialized Views nel DWH: quando i report non aspettano e i dati sono troppi — Issue #106
 - **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/106
 - **Concept**: Questo articolo si concentrerà sull'uso strategico delle Materialized Views (MV) per migliorare le performance dei carichi di lavoro analitici in un Data Warehouse. Verranno esaminati i criteri per identificare i candidati ideali per le MV, le sfide di refresh e coerenza dei dati, e gli impatti sulle query e sui report.
