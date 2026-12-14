@@ -1,10 +1,12 @@
 ---
-title: "Relay log"
-description: "Relay log-ul este copia locală a binlog-ului masterului pe slave-ul MySQL: IO thread-ul îl scrie, SQL thread-ul îl citește pentru a aplica tranzacțiile."
-translationKey: "glossary_relay_log"
 aka: null
 articles:
-  - "/posts/mysql/mysql-slave-lag-parallel-replication"
+- /posts/mysql/mysql-slave-lag-parallel-replication
+- /posts/mysql/replica-mysql-in-produzione-asincrona-semi-sincrona-o-group-replication
+description: 'Relay log-ul este copia locală a binlog-ului masterului pe slave-ul
+  MySQL: IO thread-ul îl scrie, SQL thread-ul îl citește pentru a aplica tranzacțiile.'
+title: Relay log
+translationKey: glossary_relay_log
 ---
 
 Relay log-ul este fișierul binar pe care slave-ul MySQL îl menține local ca o copie a evenimentelor primite de la master. Funcționează ca un buffer între recepția evenimentelor de replicare și aplicarea lor efectivă în baza de date: două thread-uri distincte gestionează fiecare fază, iar relay log-ul reprezintă punctul de legătură dintre ele.

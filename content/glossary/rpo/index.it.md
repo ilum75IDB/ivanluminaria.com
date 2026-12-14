@@ -1,10 +1,12 @@
 ---
-title: "RPO"
-description: "Recovery Point Objective — la quantità massima di dati che un'organizzazione può permettersi di perdere in caso di disastro, misurata in tempo."
-translationKey: "glossary_rpo"
-aka: "Recovery Point Objective"
+aka: Recovery Point Objective
 articles:
-  - "/posts/oracle/oracle-data-guard"
+- /posts/oracle/oracle-data-guard
+- /posts/mysql/replica-mysql-in-produzione-asincrona-semi-sincrona-o-group-replication
+description: Recovery Point Objective — la quantità massima di dati che un'organizzazione
+  può permettersi di perdere in caso di disastro, misurata in tempo.
+title: RPO
+translationKey: glossary_rpo
 ---
 
 **RPO** (Recovery Point Objective) è la quantità massima di dati che un'organizzazione può permettersi di perdere in caso di guasto o disastro. Si misura in tempo: un RPO di 1 ora significa che si accetta di perdere al massimo l'ultima ora di transazioni.

@@ -88,5 +88,7 @@ ogni volta che si aggiunge, ripianifica o pubblica un articolo.
 
 | 61 | 2026-12-09 | — | mer | La demo che non poteva aspettare: Materialized Views e un DWH Telco sotto pressi | data-warehouse | #106 | 2026-11-14 | scheduled |
 
+| 62 | 2026-12-15 | — | mar | Replica MySQL in produzione: asincrona, semi-sincrona o Group Replication? | mysql | #107 | 2026-12-14 | scheduled |
+
 **Previous available slot**: 2025-10-07 (Tuesday)
 **Next available slot**: 2026-08-18 (Tuesday)
