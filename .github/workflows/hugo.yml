@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    # Pubblicazione articoli schedulati al martedi'.
+    # Pubblicazione articoli schedulati al martedi' (mercoledi' se il martedi' e' festivo).
     # Articolo schedulato alle 08:03 +01:00 (07:03 UTC inverno / 06:03 UTC estate).
     # Post LinkedIn alle 10:05 CEST = 08:05 UTC.
     #
@@ -15,9 +15,9 @@ on:
     # - 09:05 UTC = 11:05 CEST (estate) / 10:05 CET (inverno) — paracadute
     # I primi due garantiscono articolo online prima del post LinkedIn (10:05 CEST);
     # il terzo e' ridondante (deploy dopo LinkedIn) ma lasciato come ultima rete.
-    - cron: '47 5 * * 2'
-    - cron: '47 6 * * 2'
-    - cron: '5 9 * * 2'
+    - cron: '47 5 * * 2,3'
+    - cron: '47 6 * * 2,3'
+    - cron: '5 9 * * 2,3'
 
 permissions:
   contents: read
@@ -38,7 +38,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.171.2'  # fissata: 'latest' ha rotto la build il 2026-12-01 (.Site.Data rimosso)
           extended: true
 
       - name: Build
