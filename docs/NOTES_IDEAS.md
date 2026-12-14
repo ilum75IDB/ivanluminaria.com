@@ -2,6 +2,15 @@
 
 ## Issue create
 
+### Oracle Data Pump (expdp/impdp): esportare e importare dati ad alta velocità — Issue #108
+- **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/108
+- **Concept**: L'articolo si concentrerà sull'utilizzo di Oracle Data Pump (utility expdp e impdp), lo strumento di riferimento per l'esportazione e l'importazione logica di dati in Oracle Database. Verranno trattate le opzioni chiave per la performance, la gestione degli schemi, il remap e l'uso in scenari di migrazione o clonazione di ambienti, con esempi pratici e best practice per massimizzare l'efficienza.
+- **Sezione**: Oracle
+- **Slot proposto**: (da definire)
+- **Data nota**: 2026-12-14
+- **Data issue**: 2026-12-14
+
+
 ### Replicazione MySQL: scelta della topologia per alta disponibilità e consistenza dei dati — Issue #107
 - **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/107
 - **Concept**: Questo articolo confronta le diverse topologie di replica MySQL (asincrona, semi-sincrona, Group Replication) sotto il profilo della consistenza dei dati, dell'alta disponibilità e della complessità operativa. Verranno presentati scenari reali per guidare la scelta della soluzione più adatta.
