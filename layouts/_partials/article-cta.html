@@ -23,7 +23,7 @@
   {{- end -}}
 
   {{- if $profile -}}
-    {{- $cta := index .Site.Data.cta_copy $profile -}}
+    {{- $cta := index hugo.Data.cta_copy $profile -}}
     {{- if $cta -}}
       {{- $copy := index $cta .Lang -}}
       {{- if $copy -}}
@@ -33,7 +33,7 @@
           <div class="article-cta-title">{{ $copy.title }}</div>
           <p class="article-cta-text">{{ $copy.text_intro }} {{ $copy.bridge }} <a href="{{ relURL $profileUrl }}">{{ $copy.link_profile }}</a> {{ $copy.or_word }} <a class="article-cta-dl" href="{{ relURL $dossierUrl }}">{{ $copy.link_dossier }}</a>.</p>
           {{- if ne $profile "technical-leader" -}}
-          {{- $tlCta := index .Site.Data.cta_copy "technical-leader" -}}
+          {{- $tlCta := index hugo.Data.cta_copy "technical-leader" -}}
           {{- if $tlCta -}}
           {{- $tlCopy := index $tlCta .Lang -}}
           {{- if $tlCopy -}}
