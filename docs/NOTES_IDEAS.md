@@ -2,6 +2,15 @@
 
 ## Issue create
 
+### Qualità dei dati nel Data Warehouse: un framework operativo per definire, misurare e correggere — Issue #110
+- **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/110
+- **Concept**: Questo articolo proporrà un framework pratico per la gestione della qualità dei dati all'interno di un Data Warehouse. Verranno illustrati i passaggi dalla definizione delle regole di qualità (data profiling), alla misurazione automatizzata (metriche di DQ), fino ai processi di remediation e al monitoraggio continuo. Si forniranno esempi di regole e scenari di errore comuni.
+- **Sezione**: Data Warehouse
+- **Slot proposto**: (da definire)
+- **Data nota**: 2026-12-15
+- **Data issue**: 2026-12-15
+
+
 ### Data Lineage nel DWH: dal sistema sorgente al report finale, un viaggio tracciabile — Issue #109
 - **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/109
 - **Concept**: L'articolo tratterà il concetto di Data Lineage in un contesto di Data Warehouse, spiegando perché è cruciale per la fiducia nei dati e per la conformità normativa (es. GDPR, BCBS 239). Verranno esplorati gli approcci per implementare il lineage (manuale, tool-based, metadati attivi) e le sfide legate alla complessità dei flussi di dati e alle trasformazioni.
