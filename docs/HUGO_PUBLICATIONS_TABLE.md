@@ -90,5 +90,7 @@ ogni volta che si aggiunge, ripianifica o pubblica un articolo.
 
 | 62 | 2026-12-15 | — | mar | Replica MySQL in produzione: asincrona, semi-sincrona o Group Replication? | mysql | #107 | 2026-12-14 | scheduled |
 
+| 63 | 2026-12-22 | — | mar | expdp/impdp su grandi volumi: guida pratica a Data Pump in un caso reale | oracle | #108 | 2026-12-15 | scheduled |
+
 **Previous available slot**: 2025-10-07 (Tuesday)
 **Next available slot**: 2026-08-18 (Tuesday)

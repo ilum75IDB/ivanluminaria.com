@@ -47,7 +47,9 @@ Tabella centralizzata di tutti i termini tecnici e acronimi presenti nelle sezio
 | Commodore 64 |  | il-dottore-tutto-pazzo-un-commodore-64-una-porta-chiusa-e-il-mestiere-di-capire |
 | Control File | File binario aggiornato continuamente da Oracle che registra la struttura fisica del database: path di datafile e redo l | quali-sono-i-files-critici-di-un-db-oracle |
 | Data Catalog | Inventario organizzato di tutti i dati disponibili in un'organizzazione, con metadati, glossario, lineage e strumenti di | data-governance-nel-data-warehouse-dal-controllo-qualita-alla-conformita-normati |
+| Data Pump |  | expdp-impdp-su-grandi-volumi-guida-pratica-a-data-pump-in-un-caso-reale |
 | Data Warehouse (DWH) |  | la-demo-che-non-poteva-aspettare-materialized-views-e-un-dwh-telco-sotto |
+| DB Link |  | expdp-impdp-su-grandi-volumi-guida-pratica-a-data-pump-in-un-caso-reale |
 | dbupgrade | utility Oracle (successore di `catupgrd.sql`) che aggiorna il dizionario dati di sistema durante un upgrade di versione. | oracle-12c-21c-su-12-tb-transportable-tablespaces-rman-incremental-e-la |
 | default_statistics_target | Parametro PostgreSQL che definisce quanti campioni raccogliere per colonna durante l'ANALYZE. Il default è 100; su colonne con distribuzione asimmetrica conviene alzarlo a 500-1000 | explain-analyze-postgresql |
 | Chiave surrogata | Identificativo numerico generato dal data warehouse, distinto dalla chiave naturale del sistema sorgente. Nella SCD Tipo 2 è indispensabile perché lo stesso record può avere più versioni | scd-tipo-2, enum-mysql-semplifica-o-complica, enum-postgresql-paga-o-pesa |
@@ -70,6 +72,7 @@ Tabella centralizzata di tutti i termini tecnici e acronimi presenti nelle sezio
 | DEFAULT PRIVILEGES | Meccanismo PostgreSQL che definisce automaticamente i privilegi da assegnare a tutti gli oggetti futuri creati in uno schema | postgresql_roles_and_users |
 | DEFERRABLE constraint | vincolo di integrità la cui verifica può essere posticipata alla fine della transazione anziché a ogni singola istruzion | articolo-oracle-assertions-in-oracle-26ai |
 | Direct-path insert | modalità di caricamento dati che bypassa il buffer cache e scrive direttamente nei datafile, attivabile con il hint `/*+ | articolo-oracle-assertions-in-oracle-26ai |
+| Directory Object |  | expdp-impdp-su-grandi-volumi-guida-pratica-a-data-pump-in-un-caso-reale |
 | Direttiva 2011/7/UE | Direttiva europea sui ritardi di pagamento che fissa il termine standard a 30 giorni, il massimo a 60, con interessi di mora automatici | pagamenti-60-90-120-giorni |
 | DNS |  | oracle-11g-r2-19c-su-oci-8-tb-in-finanza-un-piano-di-upgrade-con-fasi-e-rollback |
 | Drill-down | Navigazione nei report dal livello aggregato al livello di dettaglio. Richiede una gerarchia completa e bilanciata per funzionare correttamente | ragged-hierarchies, fatto-grana-sbagliata |
@@ -142,6 +145,7 @@ Tabella centralizzata di tutti i termini tecnici e acronimi presenti nelle sezio
 | Online Redo Log | File circolare che registra in sequenza tutte le modifiche apportate al database (redo entries) prima che vengano scritt | quali-sono-i-files-critici-di-un-db-oracle |
 | Oracle Text | Componente integrata di Oracle Database per l'indicizzazione e la ricerca full-text su dati testuali. Non richiede licen | oracle-text-indicizzare-e-ricercare-testo-in-modo-efficiente |
 | Pagina dirty | Pagina del buffer pool modificata in memoria ma non ancora sincronizzata su disco. InnoDB le gestisce tramite flush in b | innodb-buffer-pool-dimensionamento-hit-ratio-e-warm-up-dopo-restart |
+| PARALLEL |  | expdp-impdp-su-grandi-volumi-guida-pratica-a-data-pump-in-un-caso-reale |
 | Parallel DML | Esecuzione parallela di operazioni DML (INSERT, UPDATE, DELETE, MERGE) su più processi Oracle. Richiede `ALTER SESSION E | etl-oracle-da-4-ore-a-25-minuti-con-staging-tables-merge-e-parallel-dml |
 | Parallel replication | modalità di applicazione degli eventi di replica che usa più worker thread invece di un singolo SQL thread. In MySQL, la | mysql-slave-lag-diagnosi-e-fix-con-parallel-replication |
 | Paxos |  | replica-mysql-in-produzione-asincrona-semi-sincrona-o-group-replication |
@@ -226,6 +230,7 @@ Tabella centralizzata di tutti i termini tecnici e acronimi presenti nelle sezio
 | Slot di replica logica | Struttura PostgreSQL persistente sul publisher che traccia la posizione di consumo dei WAL per ogni subscriber. Garantisce che nessuna modifica venga persa in caso di disconnessione, al costo di trattenere i segmenti WAL. La causa numero uno di outage da replica logica è lo slot orfano che riempie il disco | replica-logica-in-postgresql-scenari-d-uso-configurazione-e-monitoraggio |
 | Snapshot (Oracle) | Istantanea delle statistiche di performance catturata periodicamente da AWR (di default ogni 60 minuti) e usata per generare report diagnostici comparativi | oracle-awr-ash |
 | Star schema | Modello di dati tipico del data warehouse: una fact table al centro collegata a più tabelle dimensionali tramite chiavi esterne. Semplifica le query analitiche e ottimizza le performance | scd-tipo-2, fatto-grana-sbagliata, bus-matrix-terreno-comune |
+| TABLE_EXISTS_ACTION |  | expdp-impdp-su-grandi-volumi-guida-pratica-a-data-pump-in-un-caso-reale |
 | Tablespace | Unità logica di storage in Oracle che raggruppa uno o più datafile fisici, usata per organizzare e gestire lo spazio su disco per tabelle, indici e partizioni | oracle-partitioning |
 | Terminal Release |  | oracle-11g-r2-19c-su-oci-8-tb-in-finanza-un-piano-di-upgrade-con-fasi-e-rollback |
 | Three Amigos | Soprannome dato dalla stampa specializzata a Grady Booch, James Rumbaugh e Ivar Jacobson, i tre creatori di UML che lavoravano in Rational Software tra il 1994 e il 1998. Da rivali divennero co-autori di uno standard unificato | da-rivali-a-co-autori-uml-rup |
@@ -268,7 +273,7 @@ Tabella centralizzata di tutti i termini tecnici e acronimi presenti nelle sezio
 | `replication_group_members` | tabella di sistema che elenca i nodi attivi in un cluster Group Replication, con stato (`ONLINE`, `RECOVERING`, `UNREACH | articolo-mysql-patching-mysql-8-0-dal-backup-alla-verifica-passo-per-passo |
 | ?SYNTAX ERROR | Messaggio di errore del Commodore 64 che segnala una violazione delle regole sintattiche del BASIC. Indica la riga in cu | il-dottore-tutto-pazzo-un-commodore-64-una-porta-chiusa-e-il-mestiere-di-capire |
 
-**Ultimo aggiornamento**: 2026-12-14
-**Totale termini**: 259
-**Totale articoli con glossario**: 61
+**Ultimo aggiornamento**: 2026-12-15
+**Totale termini**: 264
+**Totale articoli con glossario**: 62
 
