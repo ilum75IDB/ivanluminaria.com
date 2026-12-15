@@ -20,6 +20,7 @@ tool `WebFetch`.
 | 39 | https://github.com/ilum75IDB/ivanluminaria.com/issues/39 | ETL a 4 ore: come ho portato un caricamento notturno a 25 minuti | aperta |
 | 103 | https://github.com/ilum75IDB/ivanluminaria.com/issues/103 | Data Governance nel Data Warehouse: dal controllo qualità alla conformità normativa | aperta |
 | 106 | https://github.com/ilum75IDB/ivanluminaria.com/issues/106 | Materialized Views nel DWH: quando i report non aspettano e i dati sono troppi | aperta |
+| 109 | https://github.com/ilum75IDB/ivanluminaria.com/issues/109 | Data Lineage nel DWH: dal sistema sorgente al report finale, un viaggio tracciabile | aperta |
 ## Issue Aperte — Sezione MySQL
 
 | #  | Issue | Titolo | Stato |
