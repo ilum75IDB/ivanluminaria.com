@@ -2,6 +2,15 @@
 
 ## Issue create
 
+### Data Lineage nel DWH: dal sistema sorgente al report finale, un viaggio tracciabile — Issue #109
+- **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/109
+- **Concept**: L'articolo tratterà il concetto di Data Lineage in un contesto di Data Warehouse, spiegando perché è cruciale per la fiducia nei dati e per la conformità normativa (es. GDPR, BCBS 239). Verranno esplorati gli approcci per implementare il lineage (manuale, tool-based, metadati attivi) e le sfide legate alla complessità dei flussi di dati e alle trasformazioni.
+- **Sezione**: Data Warehouse
+- **Slot proposto**: (da definire)
+- **Data nota**: 2026-12-15
+- **Data issue**: 2026-12-15
+
+
 ### Oracle Data Pump (expdp/impdp): esportare e importare dati ad alta velocità — Issue #108
 - **Issue**: https://github.com/ilum75IDB/ivanluminaria.com/issues/108
 - **Concept**: L'articolo si concentrerà sull'utilizzo di Oracle Data Pump (utility expdp e impdp), lo strumento di riferimento per l'esportazione e l'importazione logica di dati in Oracle Database. Verranno trattate le opzioni chiave per la performance, la gestione degli schemi, il remap e l'uso in scenari di migrazione o clonazione di ambienti, con esempi pratici e best practice per massimizzare l'efficienza.
