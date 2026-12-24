@@ -2,9 +2,58 @@
 # ===================================================================
 # ZSHRC - CONFIGURAZIONE COMPLETA CON GESTIONE PROGETTI
 # Autore: Ivan Luminaria
-# Versione: 7.7
-# Data: 27 Settembre 2026
-# Nota: v7.7 aggiunge Certification Training (CERT) al case 16|cert tramite
+# Versione: 8.7
+# Data: 22 Dicembre 2026
+# Nota: v8.7 aggiunge PausaAcqua Website (PQW, case 23|pqw) e IDEA DB
+#       Consulting Website (IDBW, case 24|idbw), repo gia' esistenti in
+#       My-Web-Site/ ma mai registrati nel menu. Stack shell allo STUB.
+#       BASE shifta da 23 a 25|none. Menu interattivo Scegli 1-25, default INVIO=25.
+#       (storia 8.6: aggiunge Agent Agorà (AGORA) al case 22|agora tramite skill
+#       /project-bootstrap. Web app (FastAPI + SQLite + Vue 3) per lo schermo
+#       touch del G-FLIP con attività, avatar e costi degli agenti. Stack shell
+#       allo STUB (solo agora_env.zsh). BASE shifta da 22 a 23|none.
+#       Menu interattivo Scegli 1-23, default INVIO=23.
+#       (storia 8.5: porta PausaAcqua (case 21|h2o) allo standard shell RCCS2025
+#       completo via /mac-create-menu-zsh: h2o_env.zsh + h2o_help.zsh
+#       (sezioni -X -N -G -V -H) + h2o_go_manager.zsh (12 target). Case
+#       arricchito con hint h2ohelp. Menu interattivo invariato (1-22).
+#       (storia 8.4: aggiunge PausaAcqua (H2O) al case 21|h2o tramite skill
+#       /project-bootstrap. App Swift iPhone + Mac (barra dei menu) per
+#       promemoria idratazione. Stack shell allo STUB (solo h2o_env.zsh).
+#       BASE shifta da 21 a 22|none. Menu interattivo Scegli 1-22, default INVIO=22.
+#       (storia 8.3: allinea RCGDM2025 (case 2|gdm) allo standard shell cross-project
+#       (issue RCGDM2025#19): env spostato da src/shell_per_il_deploy/gdm_2025_env.zsh
+#       a scripts/shell/gdm_env.zsh, script Raspberry in scripts/rpi/, aggiunto
+#       cd "$RCGDM_PROJECT_DIR" al caricamento. Menu interattivo invariato.
+#       (storia 8.2: allinea RCCS2025 (case 1|rcc) allo standard shell cross-project
+#       (issue RCCS2025#45): env spostato da src/shell_per_il_deploy/rcc_2025_env.zsh
+#       a scripts/shell/rcc_env.zsh, script Raspberry in scripts/rpi/, aggiunto
+#       cd "$RCCS_PROJECT_DIR" al caricamento. Menu interattivo invariato.)
+#       (storia 8.1: aggiunge Home IT Ops (HOPS) al case 20|hops tramite skill
+#       /project-bootstrap. Progetto infrastrutturale (documentazione) per
+#       la gestione sistemistica dei dispositivi di casa (lnpstorage, Arwen,
+#       iMac, MacBook, MediaServer, iPhone, iPad). Stack shell allo STUB
+#       (solo hops_env.zsh). BASE shifta da 20 a 21|none.
+#       Menu interattivo Scegli 1-21, default INVIO=21.
+#       (storia 8.0: aggiunge Agenti AI Casa (AGNT) al case 19|agnt tramite skill
+#       /project-bootstrap. Progetto infrastrutturale (documentazione) per
+#       decisioni e configurazioni di agenti AI self-hosted (OpenClaw/Hermes).
+#       Stack shell allo STUB (solo agnt_env.zsh). BASE shifta da 19 a 20|none.
+#       Menu interattivo Scegli 1-20, default INVIO=20.
+#       (storia 7.9: aggiunge mycustos (MYCUS) al case 18|mycus tramite skill
+#       /project-bootstrap + /mac-create-menu-zsh nella stessa sessione.
+#       Runner Bash pubblico (Apache-2.0) per standardizzare i backup MySQL
+#       sui server. Stack shell completo RCCS2025: mycus_env.zsh +
+#       mycus_help.zsh + mycus_go_manager.zsh. BASE shifta da 18 a 19|none.
+#       Menu interattivo Scegli 1-19, default INVIO=19. (storia 7.8: aggiunge AI Business Development Companion (BDC) al case 17|bdc
+#       tramite skill /project-bootstrap. Stack ancora non definito: progetto
+#       di CRM + Communication assistant + Research + Personal Branding engine
+#       + Interview preparation per professionisti indipendenti/consulenti
+#       (webapp + mobile/tablet, i18n, multi-provider AI). Stack shell allo
+#       STUB (solo bdc_env.zsh con export BDC_PROJECT_DIR + messaggio
+#       benvenuto); /mac-create-menu-zsh da invocare quando l'ambiente sara'
+#       definito. BASE shifta da 17 a 18|none. Menu interattivo Scegli 1-18,
+#       default INVIO=18. (storia 7.7: aggiunge Certification Training (CERT) al case 16|cert tramite
 #       skill /project-bootstrap. Progetto di sola documentazione: materiale
 #       di studio per certificazioni IT (Oracle OCP DBA 19c/23ai, Oracle OCI
 #       Foundations, futuri vendor). Standard organizzativo interno definito
@@ -126,7 +175,7 @@ setopt HIST_FIND_NO_DUPS
 # ===================================================================
 # VARIABILI GLOBALI PER GESTIONE PROGETTI
 # ===================================================================
-export CURRENT_PROJECT="none"  # none, rcc, gdm, www, gma, webo, asg, bct, mfsc, fatt, myctl, dbac, nait, fkud, cmhl, brand, cert
+export CURRENT_PROJECT="none"  # none, rcc, gdm, www, gma, webo, asg, bct, mfsc, fatt, myctl, dbac, nait, fkud, cmhl, brand, cert, bdc, mycus, agnt, hops, h2o, agora, pqw, idbw
 # ===================================================================
 # FUNZIONI PER PROMPT PERSONALIZZATI
 # ===================================================================
@@ -244,6 +293,54 @@ set_cert_prompt() {
     PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{130}[CERT]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
 🎓 %# '
 }
+# Prompt BDC (AI Business Development Companion)
+set_bdc_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{141}[BDC]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🤝 %# '
+}
+# Prompt MYCUS (mycustos)
+set_mycus_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{172}[MYCUS]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🛡️ %# '
+}
+# Prompt AGNT (Agenti AI Casa)
+set_agnt_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{202}[AGNT]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🤖 %# '
+}
+# Prompt HOPS (Home IT Ops)
+set_hops_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{039}[HOPS]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🖥️ %# '
+}
+# Prompt H2O (PausaAcqua)
+set_h2o_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{117}[H2O]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+💧 %# '
+}
+# Prompt AGORA (Agent Agorà)
+set_agora_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{214}[AGORA]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🏛 %# '
+}
+# Prompt PQW (PausaAcqua Website)
+set_pqw_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{039}[PQW]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🌊 %# '
+}
+# Prompt IDBW (IDEA DB Consulting Website)
+set_idbw_prompt() {
+    setup_git_prompt
+    PROMPT='%F{blue}[%D{%Y-%m-%d %H:%M}]%f %F{027}[IDBW]%f %F{green}%n@$(scutil --get ComputerName 2>/dev/null || hostname -s)%f %F{yellow}%~%f%F{cyan}${vcs_info_msg_0_}%f
+🏢 %# '
+}
 # ===================================================================
 # FUNZIONE PER CAMBIARE PROGETTO
 # ===================================================================
@@ -254,9 +351,10 @@ switch_project() {
             echo "🎮 Caricamento ambiente Revolution Chess Clock..."
             export CURRENT_PROJECT="rcc"
             # Carica environment RCC
-            RCC_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/ChessClock/GitHub/RCCS2025/src/shell_per_il_deploy/rcc_2025_env.zsh"
+            RCC_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/ChessClock/GitHub/RCCS2025/scripts/shell/rcc_env.zsh"
             if [[ -f "$RCC_ENV_FILE" ]]; then
                 source "$RCC_ENV_FILE"
+                cd "$RCCS_PROJECT_DIR"
                 set_rcc_prompt
                 echo "✅ Ambiente RCC caricato!"
                 echo "📝 Digita 'rcchelp' per vedere i comandi disponibili"
@@ -269,9 +367,10 @@ switch_project() {
             echo "♟️  Caricamento ambiente Game Director Manager..."
             export CURRENT_PROJECT="gdm"
             # Carica environment GDM
-            GDM_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/ChessClock/GitHub/RCGDM2025/src/shell_per_il_deploy/gdm_2025_env.zsh"
+            GDM_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/ChessClock/GitHub/RCGDM2025/scripts/shell/gdm_env.zsh"
             if [[ -f "$GDM_ENV_FILE" ]]; then
                 source "$GDM_ENV_FILE"
+                cd "$RCGDM_PROJECT_DIR"
                 set_gdm_prompt
                 echo "✅ Ambiente GDM caricato!"
                 echo "📝 Digita 'gdmhelp' per vedere i comandi disponibili"
@@ -492,7 +591,122 @@ switch_project() {
                 set_base_prompt
             fi
             ;;
-        17|none)
+        17|bdc)
+            echo "🤝 Caricamento ambiente AI Business Development Companion..."
+            export CURRENT_PROJECT="bdc"
+            BDC_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/ai-biz-dev-companion/scripts/shell/bdc_env.zsh"
+            if [[ -f "$BDC_ENV_FILE" ]]; then
+                source "$BDC_ENV_FILE"
+                cd "$BDC_PROJECT_DIR"
+                set_bdc_prompt
+                echo "✅ Ambiente BDC caricato!"
+                echo "📝 Digita 'bdchelp' per vedere i comandi disponibili"
+            else
+                echo "❌ File environment BDC non trovato: $BDC_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        18|mycus)
+            echo "🛡️  Caricamento ambiente mycustos..."
+            export CURRENT_PROJECT="mycus"
+            MYCUS_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/mycustos/scripts/shell/mycus_env.zsh"
+            if [[ -f "$MYCUS_ENV_FILE" ]]; then
+                source "$MYCUS_ENV_FILE"
+                cd "$MYCUS_PROJECT_DIR"
+                set_mycus_prompt
+                echo "✅ Ambiente MYCUS caricato!"
+                echo "📝 Digita 'mycushelp' per vedere i comandi disponibili"
+            else
+                echo "❌ File environment MYCUS non trovato: $MYCUS_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        19|agnt)
+            echo "🤖 Caricamento ambiente Agenti AI Casa..."
+            export CURRENT_PROJECT="agnt"
+            AGNT_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/agenti-ai-casa/scripts/shell/agnt_env.zsh"
+            if [[ -f "$AGNT_ENV_FILE" ]]; then
+                source "$AGNT_ENV_FILE"
+                cd "$AGNT_PROJECT_DIR"
+                set_agnt_prompt
+                echo "✅ Ambiente AGNT caricato!"
+            else
+                echo "❌ File environment AGNT non trovato: $AGNT_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        20|hops)
+            echo "🖥️ Caricamento ambiente Home IT Ops..."
+            export CURRENT_PROJECT="hops"
+            HOPS_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/home-it-ops/scripts/shell/hops_env.zsh"
+            if [[ -f "$HOPS_ENV_FILE" ]]; then
+                source "$HOPS_ENV_FILE"
+                cd "$HOPS_PROJECT_DIR"
+                set_hops_prompt
+                echo "✅ Ambiente HOPS caricato!"
+            else
+                echo "❌ File environment HOPS non trovato: $HOPS_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        21|h2o)
+            echo "💧 Caricamento ambiente PausaAcqua..."
+            export CURRENT_PROJECT="h2o"
+            H2O_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/pausa-acqua/scripts/shell/h2o_env.zsh"
+            if [[ -f "$H2O_ENV_FILE" ]]; then
+                source "$H2O_ENV_FILE"
+                cd "$H2O_PROJECT_DIR"
+                set_h2o_prompt
+                echo "✅ Ambiente H2O caricato!"
+                echo "📝 Digita 'h2ohelp' per vedere i comandi disponibili"
+            else
+                echo "❌ File environment H2O non trovato: $H2O_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        22|agora)
+            echo "🏛 Caricamento ambiente Agent Agorà..."
+            export CURRENT_PROJECT="agora"
+            AGORA_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/agent-agora/scripts/shell/agora_env.zsh"
+            if [[ -f "$AGORA_ENV_FILE" ]]; then
+                source "$AGORA_ENV_FILE"
+                cd "$AGORA_PROJECT_DIR"
+                set_agora_prompt
+                echo "✅ Ambiente AGORA caricato!"
+            else
+                echo "❌ File environment AGORA non trovato: $AGORA_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        23|pqw)
+            echo "🌊 Caricamento ambiente PausaAcqua Website..."
+            export CURRENT_PROJECT="pqw"
+            PQW_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/My-Web-Site/pausaqua-website/scripts/shell/pqw_env.zsh"
+            if [[ -f "$PQW_ENV_FILE" ]]; then
+                source "$PQW_ENV_FILE"
+                cd "$PQW_PROJECT_DIR"
+                set_pqw_prompt
+                echo "✅ Ambiente PQW caricato!"
+            else
+                echo "❌ File environment PQW non trovato: $PQW_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        24|idbw)
+            echo "🏢 Caricamento ambiente IDEA DB Consulting Website..."
+            export CURRENT_PROJECT="idbw"
+            IDBW_ENV_FILE="/Users/ivanluminaria/Development/APPLICAZIONI/My-Web-Site/ideadbconsulting-website/scripts/shell/idbw_env.zsh"
+            if [[ -f "$IDBW_ENV_FILE" ]]; then
+                source "$IDBW_ENV_FILE"
+                cd "$IDBW_PROJECT_DIR"
+                set_idbw_prompt
+                echo "✅ Ambiente IDBW caricato!"
+            else
+                echo "❌ File environment IDBW non trovato: $IDBW_ENV_FILE"
+                set_base_prompt
+            fi
+            ;;
+        25|none)
             echo "🔧 Ambiente base (nessun progetto)"
             export CURRENT_PROJECT="none"
             set_base_prompt
@@ -526,6 +740,14 @@ alias workfkud='switch_project fkud'
 alias workcmhl='switch_project cmhl'
 alias workbrand='switch_project brand'
 alias workcert='switch_project cert'
+alias workbdc='switch_project bdc'
+alias workmycus='switch_project mycus'
+alias workagnt='switch_project agnt'
+alias workhops='switch_project hops'
+alias workh2o='switch_project h2o'
+alias workagora='switch_project agora'
+alias workpqw='switch_project pqw'
+alias workidbw='switch_project idbw'
 alias workbase='switch_project none'
 # Funzione per mostrare stato attuale
 project_status() {
@@ -635,6 +857,51 @@ project_status() {
             echo "📂 Dir: $CERT_PROJECT_DIR"
             echo "🏗️  Repo: $CERT_REPO (privato)"
             echo "🧭 Naviga: certroot | certocp | certoci | cert19c | cert23ai · Standard: certstd"
+            ;;
+        bdc)
+            echo "🤝 AI Business Development Companion (FastAPI + Vue 3 + Capacitor + Pydantic AI)"
+            echo "📂 Dir: $BDC_PROJECT_DIR"
+            echo "🌐 Backend locale: $BDC_BACKEND_URL  (bind $BDC_BACKEND_BIND)"
+            echo "🎨 Frontend locale: $BDC_FE_URL"
+            echo "📡 Backend LAN:   $BDC_LAN_BACKEND_URL  ·  $BDC_LAN_BACKEND_URL_SHORT"
+            echo "📡 Frontend LAN:  $BDC_LAN_FE_URL  ·  $BDC_LAN_FE_URL_SHORT"
+            echo "🏗️  Repo: $BDC_REPO"
+            ;;
+        mycus)
+            echo "🛡️  mycustos — runner Bash backup MySQL (Apache-2.0)"
+            echo "📂 Dir: $MYCUS_PROJECT_DIR"
+            echo "🏗️  Repo: $MYCUS_REPO"
+            ;;
+        agnt)
+            echo "🤖 Agenti AI Casa — infrastruttura agenti AI self-hosted (OpenClaw/Hermes)"
+            echo "📂 Dir: $AGNT_PROJECT_DIR"
+            echo "🏗️  Repo: $AGNT_REPO"
+            ;;
+        hops)
+            echo "🖥️ Home IT Ops — gestione sistemistica dispositivi di casa"
+            echo "📂 Dir: $HOPS_PROJECT_DIR"
+            echo "🏗️  Repo: $HOPS_REPO"
+            ;;
+        h2o)
+            echo "💧 PausaAcqua — app Swift iPhone + Mac per promemoria idratazione"
+            echo "📂 Dir: $H2O_PROJECT_DIR"
+            echo "🛠  App: $H2O_APP_DIR (Xcode: h2oopen · build Mac: h2orunmac)"
+            echo "🏗️  Repo: $H2O_REPO"
+            ;;
+        agora)
+            echo "🏛 Agent Agorà (FastAPI + SQLite + Vue 3, stack shell allo stub)"
+            echo "📂 Dir: $AGORA_PROJECT_DIR"
+            echo "🏗️  Repo: $AGORA_REPO"
+            ;;
+        pqw)
+            echo "🌊 PausaAcqua Website (sito web di PausaAcqua, stack shell allo stub)"
+            echo "📂 Dir: $PQW_PROJECT_DIR"
+            echo "🏗️  Repo: $PQW_REPO"
+            ;;
+        idbw)
+            echo "🏢 IDEA DB Consulting Website (sito web ideadbconsulting.com, stack shell allo stub)"
+            echo "📂 Dir: $IDBW_PROJECT_DIR"
+            echo "🏗️  Repo: $IDBW_REPO"
             ;;
         none)
             echo "🔧 Ambiente base (nessun progetto)"
@@ -794,14 +1061,22 @@ show_project_menu() {
     echo " 14) 🏖 Smart Home Casa Mare        (CMHL)"
     echo " 15) 📈 Personal Branding IDB       (BRAND)"
     echo " 16) 🎓 Certification Training      (CERT)"
-    echo " 17) 🔧 Ambiente Base               (BASE)"
+    echo " 17) 🤝 AI Biz Dev Companion        (BDC)"
+    echo " 18) 🛡️  mycustos MySQL Backup       (MYCUS)"
+    echo " 19) 🤖 Agenti AI Casa              (AGNT)"
+    echo " 20) 🖥️  Home IT Ops                 (HOPS)"
+    echo " 21) 💧 PausaAcqua                  (H2O)"
+    echo " 22) 🏛 Agent Agorà                 (AGORA)"
+    echo " 23) 🌊 PausaAcqua Website          (PQW)"
+    echo " 24) 🏢 IDEA DB Website             (IDBW)"
+    echo " 25) 🔧 Ambiente Base               (BASE)"
     echo ""
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
     echo "💡 prjmenu = ricarica ~/.zshrc e rimostra questo menu (utile dopo modifiche)"
-    echo -n "Scegli (1-17) o premi INVIO per ambiente base: "
+    echo -n "Scegli (1-25) o premi INVIO per ambiente base: "
     read -t 10 choice  # Timeout di 10 secondi
     if [[ -z "$choice" ]]; then
-        choice=17  # Default: ambiente base
+        choice=25  # Default: ambiente base
     fi
     echo ""
     switch_project $choice
