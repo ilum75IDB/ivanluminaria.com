@@ -21,6 +21,5 @@ deploy/launchd/
 docs/handoff/
 docs/resume-session/
 
-# CV preparati per singole aziende: solo locali
-docs/resumes/**/*Randstad*
-docs/resumes/Atradius/
+# Nuovi CV in docs/resumes: solo locali (i file già tracciati restano)
+docs/resumes/
