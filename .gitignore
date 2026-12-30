@@ -19,3 +19,7 @@ deploy/launchd/
 # Handoff e resume di sessione: solo locali
 docs/handoff/
 docs/resume-session/
+
+# CV preparati per singole aziende: solo locali
+docs/resumes/**/*Randstad*
+docs/resumes/Atradius/
