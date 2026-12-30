@@ -22,3 +22,6 @@ docs/resume-session/
 
 # Nuovi CV in docs/resumes: solo locali (i file già tracciati restano)
 docs/resumes/
+
+# Documenti riservati o temporanei: solo sul disco, mai in git
+/docs/ignore/
