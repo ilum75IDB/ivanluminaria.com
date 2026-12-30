@@ -9,3 +9,13 @@ resources/_gen/
 
 # robaccia accidentale
 --disableFastRemder/
+
+# Ambiente di sviluppo locale (repo pubblico: restano solo sui Mac)
+CLAUDE*.md
+.claude/
+.mcp.json
+scripts/
+deploy/launchd/
+# Handoff e resume di sessione: solo locali
+docs/handoff/
+docs/resume-session/
